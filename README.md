@@ -4,7 +4,7 @@
 
 > **A mathematically rigorous, data-driven framework for dynamic, explainable, and multi-objective crop insurance risk assessment and pricing.**
 
-App Link: [https://primainsurance.streamlit.app/](https://primainsurance.streamlit.app/)
+App Link: ([https://primainsurance.streamlit.app/](https://intelligent-insurance-premium-risk-scoring.streamlit.app/))
 
 ---
 
@@ -27,7 +27,6 @@ The system integrates:
 ## 2. Complete Mathematical Formulations
 
 ### 2.1 Social Inflation Score ($SI$)
-*Reference: `IMG-20260928-WA0009.jpg`*
 
 Let $L(t)$ be the aggregate claim severity index (or average claim size) at time $t$, and $CPI(t)$ the Consumer Price Index. The Social Inflation Score measures claims inflation relative to general consumer price inflation:
 
@@ -39,7 +38,6 @@ $$SI(t) = \frac{L(t)/L(t-1)}{CPI(t)/CPI(t-1)} - 1 = \frac{L(t) \cdot CPI(t-1)}{L
 ---
 
 ### 2.2 Climate Risk Score ($CR$)
-*Reference: `IMG-20260928-WA0010.jpg`*
 
 Let the climate feature vector be:
 
@@ -57,7 +55,6 @@ $$CR(t) = \alpha^T z(t) = \alpha_1 T_{\text{anom}}(t) + \alpha_2 P_{\text{var}}(
 ---
 
 ### 2.3 Carbon Credit Risk ($CC$)
-*Reference: `IMG-20260928-WA0006.jpg`*
 
 Let the carbon credit risk feature vector be:
 
@@ -75,7 +72,6 @@ $$CC(t) = \beta^T y(t) = \beta_1 Q_{\text{score}}(t) + \beta_2 P_{\text{vol}}(t)
 ---
 
 ### 2.4 Parametric Trigger ($PT$)
-*Reference: `IMG-20260928-WA0007.jpg`*
 
 Let $\theta(t)$ be the trigger metric (e.g., cumulative frost hours, heat degree days, drought deficit) and $t_0$ the contract threshold. With indicator $\mathbf{1}_{\{\theta(t) \ge t_0\}}$, the parametric payout/risk is:
 
@@ -86,7 +82,6 @@ where $\phi : \mathbb{R} \to \mathbb{R}_+$ is a deterministic payout mapping (e.
 ---
 
 ### 2.5 Liquidity / Loss Ratio ($LR$) & Portfolio Stability / Sentiment ($PS$)
-*Reference: `IMG-20260928-WA0007.jpg`*
 
 Treat these as measurable scalar functions of observable data:
 
@@ -97,7 +92,6 @@ where $\ell, s$ are chosen/learned mappings representing rolling liquidity cover
 ---
 
 ### 2.6 Composite Dynamic Risk Score ($R(t)$)
-*Reference: `IMG-20260928-WA0011.jpg`*
 
 Stack the 6 risk components into a single vector:
 
@@ -112,7 +106,6 @@ where $\rho = (\rho_1, \dots, \rho_6)^T \in \Delta$ is a convex combination ($\s
 ---
 
 ### 2.7 Multi-Objective Optimization via NSGA-II
-*Reference: `IMG-20260928-WA0008.jpg`*
 
 Weight selection for $\rho$ is formalized as a multi-objective optimization problem:
 
@@ -133,7 +126,6 @@ The compromise solution $\rho^*$ is selected via an Achievement Scalarization Fu
 ---
 
 ### 2.8 Dynamic Model Averaging (DMA Ensemble)
-*Reference: `IMG-20260928-WA0012.jpg`*
 
 Let $M$ predictive models produce predictions $p^{(m)}(t)$ for the observed target $p^{\text{obs}}(t) \in \{0, 1\}$.
 1. **Instantaneous Squared Error:**
@@ -171,7 +163,7 @@ The dataset comprises **37,671 policy records** aligned with all 34 mathematical
 ## 4. Repository Structure
 
 ```text
-project-sem9/
+project/
 │
 ├── mathematical_formulation.py      # Core mathematical formulation classes (SI, CR, CC, PT, LR, PS, R, NSGA-II, DMA)
 ├── generate_aligned_training_data.py # Script generating and validating 34-column training data
@@ -189,36 +181,6 @@ project-sem9/
 ├── preprocessor.joblib              # ColumnTransformer preprocessing pipeline
 └── context_data.joblib              # Model metadata & feature definitions
 ```
-
----
-
-## 5. Verification and Running
-
-### 5.1 Run Mathematical Verification Tests
-```bash
-python test_mathematical_formulation.py
-```
-Outputs:
-```text
-test_01_social_inflation_score ... ok
-test_02_climate_risk_score ... ok
-test_03_carbon_credit_risk ... ok
-test_04_parametric_trigger ... ok
-test_05_liquidity_and_sentiment ... ok
-test_06_composite_dynamic_risk_score ... ok
-test_07_nsga2_calibrator ... ok
-test_08_dynamic_model_averaging ... ok
-test_09_aligned_dataset_verification ... ok
-
-----------------------------------------------------------------------
-Ran 9 tests in 0.275s
-
-OK
-```
-
-### 5.2 Re-generate / Re-align Dataset & NSGA-II Weights
-```bash
-python generate_aligned_training_data.py
 ```
 
 ### 5.3 Launch the Interactive Streamlit Application
