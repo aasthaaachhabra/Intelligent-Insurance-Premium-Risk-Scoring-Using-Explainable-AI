@@ -1,0 +1,50 @@
+{
+  "typography": {
+    "font_family": "DM Sans",
+    "base_font_size_px": 14,
+    "heading_size_rem": 1.3,
+    "brand_title_size_rem": 1.2,
+    "hero_price_size_rem": 2.8,
+    "metric_value_size_rem": 1.9
+  },
+  "colors": {
+    "bg_page": "#07072b",
+    "bg_card": "#150352",
+    "green_deep": "#04049d",
+    "green_primary": "#00acff",
+    "green_soft": "#ffffff",
+    "text_dark": "#ffffff",
+    "text_muted": "#92cacb"
+  },
+  "layout": {
+    "max_width_px": 1240,
+    "card_radius_px": 17,
+    "card_padding_rem": 0.75,
+    "header_alignment": "center",
+    "show_region_pill": true,
+    "quote_form_layout": "1 Column (Stacked)",
+    "quote_summary_layout": "Hero Left / Benchmark Right",
+    "show_tracker_tab": true,
+    "show_math_tab": true
+  },
+  "texts": {
+    "brand_badge": "P.R.I.M.A.: Premium Risk Intelligence and Modelling for Agriculture",
+    "brand_title": "",
+    "brand_subtitle": "",
+    "region_pill": "",
+    "tab_quote": "1. Get a Quote",
+    "tab_summary": "2. Your Quote & Savings",
+    "tab_tracker": "3. Season Tracker",
+    "tab_math": "4. How It's Calculated",
+    "setup_title": "Tell us about your orchard",
+    "setup_hint": "Fill in your farm basics below to get a personalized quote in seconds.",
+    "card1_title": "1. Farm & Orchard Details",
+    "card2_title": "2. Coverage & Season Weather Outlook",
+    "cta_button": "Calculate My Quote",
+    "hero_label": "Your Personalized P.R.I.M.A. Quote",
+    "tracker_title": "Track Your Premium Through the Season",
+    "tracker_hint": "As actual weather unfolds across each growth stage, adjust the sliders below to see how your premium responds.",
+    "math_title": "Mathematical Formulation & AI Ensemble Transparency",
+    "math_hint": "Detailed breakdown of the 6-factor risk vector, NSGA-II calibrated weights, and Dynamic Model Averaging (DMA)."
+  }
+}
